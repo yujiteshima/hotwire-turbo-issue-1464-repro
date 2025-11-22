@@ -1,0 +1,12 @@
+{
+  "name": "hotwire-turbo-issue-1464-repro",
+  "version": "1.0.0",
+  "description": "Minimal reproduction for Turbo issue #1464 - noscript style evaluation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@hotwired/turbo": "^8.0.0"
+  }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turbo Issue #1464 - Index Page</title>
+  <script type="module">
+    import * as Turbo from './node_modules/@hotwired/turbo/dist/turbo.es2017-esm.js'
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .content-box {
+      background: #f0f0f0;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 5px;
+    }
+    .visible {
+      background: #d4edda;
+      color: #155724;
+      padding: 15px;
+      border: 2px solid #c3e6cb;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Turbo Issue #1464 Reproduction</h1>
+
+  <div class="content-box">
+    <h2>Problem Description</h2>
+    <p>This page demonstrates the bug where Turbo evaluates <code>&lt;style&gt;</code> tags inside <code>&lt;noscript&gt;</code> elements.</p>
+    <p>The green box below should remain visible after navigating to Page 2 and back.</p>
+  </div>
+
+  <div id="visible-content" class="visible">
+    <strong>✓ This content should ALWAYS be visible</strong>
+    <p>If this disappears after navigation, the bug is reproduced.</p>
+  </div>
+
+  <div class="content-box">
+    <h2>Test Navigation</h2>
+    <p><a href="page2.html">Navigate to Page 2 (Turbo navigation)</a></p>
+    <p><small>After clicking, use the back button to return here.</small></p>
+  </div>
+
+  <!-- This noscript should NOT be evaluated, but Turbo incorrectly evaluates it -->
+  <noscript>
+    <style>
+      #visible-content {
+        display: none;
+      }
+    </style>
+  </noscript>
+
+</body>
+</html>
